@@ -1,0 +1,266 @@
+{
+  "all": {
+    "early": {
+      "auc": 0.6137007717969326,
+      "failures_caught": 95,
+      "flagged": 512,
+      "recall": 0.37549407114624506
+    },
+    "failures": 253,
+    "margin": {
+      "auc": 0.7633622160811212,
+      "failures_caught": 131,
+      "flagged": 512,
+      "recall": 0.5177865612648221
+    },
+    "n": 2048,
+    "violations": {
+      "auc": 0.8102579629405353,
+      "failures_caught": 154,
+      "flagged": 512,
+      "recall": 0.6086956521739131
+    }
+  },
+  "learned_vs_violations": {
+    "failures": 253,
+    "harmed": 0,
+    "p_two_sided": 1.0,
+    "rescued": 0
+  },
+  "members": {
+    "canonical": {
+      "bp_miss_to_correct_bp": 89,
+      "bp_misses": 407,
+      "failures": 368,
+      "harmed": 146,
+      "invalid": 0,
+      "p_two_sided": 4.78387266540234e-19,
+      "rescued": 31
+    },
+    "double": {
+      "bp_miss_to_correct_bp": 0,
+      "bp_misses": 438,
+      "failures": 253,
+      "harmed": 0,
+      "invalid": 0,
+      "p_two_sided": 1.0,
+      "rescued": 0
+    },
+    "forward": {
+      "bp_miss_to_correct_bp": 0,
+      "bp_misses": 438,
+      "failures": 253,
+      "harmed": 0,
+      "invalid": 0,
+      "p_two_sided": 1.0,
+      "rescued": 0
+    },
+    "jitter": {
+      "bp_miss_to_correct_bp": 6,
+      "bp_misses": 438,
+      "failures": 249,
+      "harmed": 14,
+      "invalid": 0,
+      "p_two_sided": 0.5966148958541453,
+      "rescued": 18
+    },
+    "long": {
+      "bp_miss_to_correct_bp": 30,
+      "bp_misses": 408,
+      "failures": 254,
+      "harmed": 41,
+      "invalid": 0,
+      "p_two_sided": 1.0,
+      "rescued": 40
+    },
+    "random": {
+      "bp_miss_to_correct_bp": 0,
+      "bp_misses": 438,
+      "failures": 253,
+      "harmed": 0,
+      "invalid": 0,
+      "p_two_sided": 1.0,
+      "rescued": 0
+    },
+    "repeat": {
+      "bp_miss_to_correct_bp": 0,
+      "bp_misses": 438,
+      "failures": 253,
+      "harmed": 0,
+      "invalid": 0,
+      "p_two_sided": 1.0,
+      "rescued": 0
+    },
+    "reverse": {
+      "bp_miss_to_correct_bp": 0,
+      "bp_misses": 438,
+      "failures": 253,
+      "harmed": 0,
+      "invalid": 0,
+      "p_two_sided": 1.0,
+      "rescued": 0
+    }
+  },
+  "model": {
+    "best_fixed": "reverse",
+    "beta": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "center": [
+      12.671875,
+      3.898464812868042,
+      10.0625,
+      0.216796875
+    ],
+    "mean_gain": [
+      0.0,
+      0.0
+    ],
+    "scale": [
+      18.85775676570188,
+      8.878818152296663,
+      13.728818913147627,
+      0.41206308981785106
+    ]
+  },
+  "n": 2048,
+  "pairs": {
+    "jitter": {
+      "alternate_used": 60,
+      "different_logical_classes": 119,
+      "different_valid_corrections": 122,
+      "failures": 235,
+      "harmed": 0,
+      "oracle_rescues": 18,
+      "p_two_sided": 7.62939453125e-06,
+      "rescued": 18
+    },
+    "random": {
+      "alternate_used": 0,
+      "different_logical_classes": 2,
+      "different_valid_corrections": 2,
+      "failures": 253,
+      "harmed": 0,
+      "oracle_rescues": 0,
+      "p_two_sided": 1.0,
+      "rescued": 0
+    },
+    "repeat": {
+      "alternate_used": 0,
+      "different_logical_classes": 0,
+      "different_valid_corrections": 0,
+      "failures": 253,
+      "harmed": 0,
+      "oracle_rescues": 0,
+      "p_two_sided": 1.0,
+      "rescued": 0
+    },
+    "reverse": {
+      "alternate_used": 2,
+      "different_logical_classes": 3,
+      "different_valid_corrections": 3,
+      "failures": 253,
+      "harmed": 0,
+      "oracle_rescues": 0,
+      "p_two_sided": 1.0,
+      "rescued": 0
+    }
+  },
+  "policy": {
+    "fixed": {
+      "extra_repairs": 103,
+      "failures": 253,
+      "harmed": 0,
+      "p_two_sided": 1.0,
+      "random": 0,
+      "rescued": 0,
+      "reverse": 512
+    },
+    "learned": {
+      "extra_repairs": 119,
+      "failures": 253,
+      "harmed": 0,
+      "p_two_sided": 1.0,
+      "random": 0,
+      "rescued": 0,
+      "reverse": 512
+    },
+    "learned_gate_fixed_action": {
+      "extra_repairs": 119,
+      "failures": 253,
+      "harmed": 0,
+      "p_two_sided": 1.0,
+      "random": 0,
+      "rescued": 0,
+      "reverse": 512
+    },
+    "random_route": {
+      "extra_repairs": 103,
+      "failures": 253,
+      "harmed": 0,
+      "p_two_sided": 1.0,
+      "random": 254,
+      "rescued": 0,
+      "reverse": 258
+    },
+    "violations": {
+      "extra_repairs": 247,
+      "failures": 253,
+      "harmed": 0,
+      "p_two_sided": 1.0,
+      "random": 0,
+      "rescued": 0,
+      "reverse": 512
+    }
+  },
+  "reverse_vs_random": {
+    "failures": 253,
+    "harmed": 0,
+    "p_two_sided": 1.0,
+    "rescued": 0
+  },
+  "smoke": false,
+  "trajectory": {
+    "early_hard_disagreement": 0,
+    "early_median": 9.677840082955632e-08,
+    "late_distance_above_0.01": 2,
+    "late_median": 0.0
+  },
+  "unresolved": {
+    "early": {
+      "auc": 0.49911765880145326,
+      "failures_caught": 64,
+      "flagged": 310,
+      "recall": 0.25296442687747034
+    },
+    "failures": 253,
+    "margin": {
+      "auc": 0.5792849443047071,
+      "failures_caught": 84,
+      "flagged": 310,
+      "recall": 0.33201581027667987
+    },
+    "n": 1243,
+    "violations": {
+      "auc": 0.6559927336607179,
+      "failures_caught": 102,
+      "flagged": 310,
+      "recall": 0.4031620553359684
+    }
+  }
+}

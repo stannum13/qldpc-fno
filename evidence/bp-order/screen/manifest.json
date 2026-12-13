@@ -1,0 +1,254 @@
+{
+  "batch": 16,
+  "code": {
+    "commutes": true,
+    "computed_k": 744,
+    "dimension_matches_matrices": true,
+    "distance_upper_bound": 16,
+    "ell": 45,
+    "hx_rank": 933,
+    "hx_row_weights": {
+      "max": 10,
+      "min": 10
+    },
+    "hx_shape": [
+      945,
+      2610
+    ],
+    "hz_rank": 933,
+    "hz_row_weights": {
+      "max": 10,
+      "min": 10
+    },
+    "hz_shape": [
+      945,
+      2610
+    ],
+    "k": 744,
+    "n": 2610,
+    "name": "lp_3_7_16",
+    "ring_shift_equivariant": true,
+    "valid": true
+  },
+  "control": {
+    "even_reverse": {
+      "correction": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "invalid": 0,
+      "logical_failure": 16,
+      "pair_0_llr": [
+        0.0,
+        -1.1920928955078125e-07
+      ],
+      "singleton_success": 2,
+      "success": 16
+    },
+    "forward": {
+      "correction": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "invalid": 32,
+      "logical_failure": 0,
+      "pair_0_llr": [
+        -1.1920928955078125e-07,
+        -1.1920928955078125e-07
+      ],
+      "singleton_success": 0,
+      "success": 0
+    },
+    "fp64_odd_reverse": {
+      "correction": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "invalid": 32,
+      "logical_failure": 0,
+      "pair_0_llr": [
+        0.0,
+        0.0
+      ],
+      "singleton_success": 0,
+      "success": 0
+    },
+    "global_reverse": {
+      "correction": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "invalid": 32,
+      "logical_failure": 0,
+      "pair_0_llr": [
+        0.0,
+        0.0
+      ],
+      "singleton_success": 0,
+      "success": 0
+    },
+    "odd_reverse": {
+      "correction": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "invalid": 0,
+      "logical_failure": 16,
+      "pair_0_llr": [
+        -1.1920928955078125e-07,
+        0.0
+      ],
+      "singleton_success": 2,
+      "success": 16
+    },
+    "repeat": {
+      "correction": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "invalid": 32,
+      "logical_failure": 0,
+      "pair_0_llr": [
+        -1.1920928955078125e-07,
+        -1.1920928955078125e-07
+      ],
+      "singleton_success": 0,
+      "success": 0
+    },
+    "uniform_odd_reverse": {
+      "correction": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "invalid": 32,
+      "logical_failure": 0,
+      "pair_0_llr": [
+        -6.490386486053467,
+        -6.490386486053467
+      ],
+      "singleton_success": 0,
+      "success": 0
+    }
+  },
+  "dev": {
+    "array_sha256": {
+      "canonical": "70e37c325ffd4ca1114cb74a496913edb99192941754fda67a1de41c456fcbd2",
+      "canonical_bp": "858ed4fc9db3ba8bf667756987ba9e6df7a23cafe39f61316e0227a7fbd2e856",
+      "crossings": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+      "double": "763ced67d8044af8b302848bca5530896bdd002a15b1f1f23d8f880652f5bc68",
+      "double_bp": "a81a0c164ca26e02375c196e9308c50dc9df75dbf7996949bc5705461756678c",
+      "early": "03642907baeadf56019d087a45d703bd3fc2e455bf57219f33bfb4a3b22ae04a",
+      "errors": "634ea417190e8786c69e55fb40b47a39a35cd00d2dfc21135b3154e7ece113bc",
+      "first_valid": "5e395351ec5b26f46a883472412c2f7bdfafda715cac6dd5f2f1814f5c27499b",
+      "forward": "7967e67c7884c4b676a6e889ce162e291c102db933a9c83c13d9be9864c847db",
+      "forward_bp": "a81a0c164ca26e02375c196e9308c50dc9df75dbf7996949bc5705461756678c",
+      "jitter": "adede1d68bcb7aa25a082f34bf971d1c10f13a8b63d18c7b91cf653bba04b0dc",
+      "jitter_bp": "cda033bed4257312a5537e826a3802bc13376b51d5f72db6f0a0afbf9d37fa6a",
+      "late": "7dfbfb9d7ffed293ee0189718260681062d76f20b9b3aafc6dbf058423c98775",
+      "long": "2ddaaa4de58fd429bb2746394982a8104b25f07e44df25bd3be22f53aa97b620",
+      "long_bp": "c0d63e6018e2c646316524c7f39d95e4920983872ed1279f88c8baa0dfde6d78",
+      "margin": "178815fae391b94abdf1f3e33829a5a6f5d524306378b75fc29c3d6e76b81a7a",
+      "random": "7967e67c7884c4b676a6e889ce162e291c102db933a9c83c13d9be9864c847db",
+      "random_bp": "a81a0c164ca26e02375c196e9308c50dc9df75dbf7996949bc5705461756678c",
+      "repeat": "7967e67c7884c4b676a6e889ce162e291c102db933a9c83c13d9be9864c847db",
+      "repeat_bp": "a81a0c164ca26e02375c196e9308c50dc9df75dbf7996949bc5705461756678c",
+      "reverse": "7967e67c7884c4b676a6e889ce162e291c102db933a9c83c13d9be9864c847db",
+      "reverse_bp": "a81a0c164ca26e02375c196e9308c50dc9df75dbf7996949bc5705461756678c",
+      "syndromes": "918174da1c3b884734b4cadfa78db46a87efa0d0e85428abb628e0170e0a444d",
+      "violations": "debefc72b4c3a7eb18a2a46137eb997397ddea1a4bde5244dd7bfb5e21355cfd",
+      "weak": "b4fa4ebe686beb9189949459a8caa7ba214f977d78be0ce35bd92cd87be26f82"
+    },
+    "errors_sha256": "634ea417190e8786c69e55fb40b47a39a35cd00d2dfc21135b3154e7ece113bc",
+    "n": 512,
+    "seed": 421906184,
+    "syndrome_sha256": "918174da1c3b884734b4cadfa78db46a87efa0d0e85428abb628e0170e0a444d"
+  },
+  "python": "3.14.10",
+  "smoke": false,
+  "source_sha256": {
+    "degeneracy.py": "e6c2b786a3366be1542389ba6537f3cc079b9ad0bf5cd5e0431ab9c155a71e9e",
+    "generate.py": "29416ad65bca2623bbd6daa02531685e8eb2d7786f9473bc288d67ecffd2ae80",
+    "kernel.py": "880f9c2811a1ab7ea747b77af0e1efa5b2ea7ce3723f6ba7ce04d63b6eb9c343"
+  },
+  "test": {
+    "array_sha256": {
+      "canonical": "112ae920f2abade9b91ca1b91cd33885d5c0b356be2af22063b4748ceb9eaf27",
+      "canonical_bp": "1dbe0cedc5c44335929b6d3a16da9e6c479ea467e6c1f1e5bd39e56dfc1c2448",
+      "crossings": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe",
+      "double": "0875aa36663446bf053699f9b6b54a8946d40351d93d0d57de23892fd7da0206",
+      "double_bp": "584da5f20e6553b9f44464032aea4744972208c8c3669223d61256f47c6dfd9d",
+      "early": "2e2d088a4a0fd9e00f0aace3ad91da1bbcbf3f8eea86aa632bdc7d91b5062db6",
+      "errors": "48a519d1546a8e85d8bd6c9080b84ecbc55f5bb3f7fd32b365d16e8cb5c74143",
+      "first_valid": "e4eff46bf8922e0c01820e33799dbe83f519299b1ce7269c02877daeb5ffbdda",
+      "forward": "63079d2defeeaec693e79659f7b7e60ba9a00614897c3f521746a1fc0e0ac9d2",
+      "forward_bp": "584da5f20e6553b9f44464032aea4744972208c8c3669223d61256f47c6dfd9d",
+      "jitter": "7dab9fa24cc90158a45c90f0d7d9f1e79dc8b3e5fe657dd07d871b856b8c13ad",
+      "jitter_bp": "6549c1ee9ac78bf6b2858ed20e65485c55875c229431d446c552cd79172766bc",
+      "late": "b216f233a03d7e53c390d2ac1ac4ede6d4a0fcf29b21f4eac348306129b3dde5",
+      "long": "38c8f64a05d4e2544bfa6ce622d5ae28a8eca4c1014c139d0660c1e8ab20b2ba",
+      "long_bp": "1f3c4ba80af1ba90c4ee64996a7c95d31514669b626afa2873886f22990ededf",
+      "margin": "60e90d171e3e72519539b42b7dc0f85e5c4528ee13f4a3f3db0b315780fd2c83",
+      "random": "ca83180a51fe9358ecb57c9834ab5fa1f4b8274d58f3b92669fef2c2718fa01b",
+      "random_bp": "584da5f20e6553b9f44464032aea4744972208c8c3669223d61256f47c6dfd9d",
+      "repeat": "63079d2defeeaec693e79659f7b7e60ba9a00614897c3f521746a1fc0e0ac9d2",
+      "repeat_bp": "584da5f20e6553b9f44464032aea4744972208c8c3669223d61256f47c6dfd9d",
+      "reverse": "d8bf4f0ded22d7954aa991631f72ce472831663650d6a991fa1df7b9b11ab8e8",
+      "reverse_bp": "584da5f20e6553b9f44464032aea4744972208c8c3669223d61256f47c6dfd9d",
+      "syndromes": "4b34d592631fddccd7efb4b80ed40404fda52ac433c74a141fa296da725caeaf",
+      "violations": "73183ccd0855c67d498eb63f770e3ba85372259a1498e8ed5a531b9a897f8384",
+      "weak": "cefe5966fde6c6940f6a9b03a3578bf40fcf8262e3e8d7897363e287add68628"
+    },
+    "errors_sha256": "48a519d1546a8e85d8bd6c9080b84ecbc55f5bb3f7fd32b365d16e8cb5c74143",
+    "n": 2048,
+    "seed": 421906185,
+    "syndrome_sha256": "4b34d592631fddccd7efb4b80ed40404fda52ac433c74a141fa296da725caeaf"
+  },
+  "versions": {
+    "ldpc": "2.4.1",
+    "numpy": "2.4.1",
+    "scipy": "1.17.1"
+  },
+  "workers": 7
+}
