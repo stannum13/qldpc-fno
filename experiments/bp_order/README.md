@@ -50,3 +50,27 @@ operators and from rescheduling graph updates, which changes message freshness.
 All endpoints are exploratory. A mechanism in the fixture, trajectory divergence,
 an oracle gain, or a faster-looking batch time cannot establish a decoder advantage.
 Require an independent, latency-matched replication before making that claim.
+
+## Independent follow-up design
+
+The first evaluation showed 18 rescues from a jittered candidate and no rescues
+from order changes. Test the new hypothesis on separate PCG64 streams
+901416772 (1,024 development) and 901416773 (4,096 evaluation). Keep all
+numerics and selection rules unchanged. Omit canonical and binary64 context
+arms. Repeat all forward replay checks.
+
+Primary contrast is forward + jitter versus forward + reverse on paired
+post-repair failures, two-sided exact binomial test on discordances at 0.05.
+A key competitive control retains the weight-selected better candidate from
+iterations 48 and 96 of forward BP. The 96-step trace is recomputed from
+scratch for measurement. Its first 48 steps are identical to forward so a
+shared-prefix implementation needs 96 steps and at most two repairs, as does
+a two-pass ensemble. This is an iteration budget, not a latency claim.
+
+Exploratory routing now chooses jitter versus continuation with the same
+development-only ridge fit, regularization 10, same features and 25% budget.
+Compare against a gate prioritizing BP nonconvergence, plus the previous
+controls. Resolve score ties by the fixed independent random priority. Include
+a simple policy that adds jitter only when BP misses, reporting its actual
+pass count. Keep results separate from the first screen. Do not infer that
+any perturbation rescue on LP was caused by stabilizer degeneracy.

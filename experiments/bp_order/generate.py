@@ -22,6 +22,8 @@ from .kernel import RATE, STEPS, decode, repair
 
 BATCH = 16
 SPLITS = {"dev": (512, 421906184), "test": (2048, 421906185)}
+FOLLOWUP = {"dev": (1024, 901416772), "test": (4096, 901416773)}
+FOLLOWUP_ARMS = ("forward", "repeat", "reverse", "random", "jitter", "long")
 ARMS = ("forward", "repeat", "reverse", "random", "jitter", "long", "double", "canonical")
 
 
@@ -39,12 +41,12 @@ def distance(a, b):
     return np.linalg.norm(a - b, axis=1) / np.maximum(np.linalg.norm(a, axis=1), 1e-20)
 
 
-def block(hx, logical, syndrome, noise_seed):
+def block(hx, logical, syndrome, noise_seed, arms):
     """The worker has no physical errors or ground-truth logical labels."""
     prior = np.full((len(syndrome), hx.shape[1]), np.log((1 - RATE) / RATE), np.float32)
     jitter = np.random.default_rng(noise_seed).normal(0, 0.001, prior.shape)
     data = {}
-    for name in ARMS:
+    for name in arms:
         start = perf_counter()
         if name == "canonical":
             result = decode_bplsd_batch(hx, syndrome, logical, error_rate=RATE)
@@ -82,13 +84,14 @@ def block(hx, logical, syndrome, noise_seed):
     return data
 
 
-def generate(out, workers, smoke=False):
+def generate(out, workers, smoke=False, followup=False):
     out.mkdir(parents=True, exist_ok=False)
     code = build_self_lifted_product(PAPER_LP_3_7_16)
     checks = validate_css(code)
     if not checks["valid"] or code.k != PAPER_LP_3_7_16.reported_k:
         raise ValueError(checks)
-    logical = logical_x_basis(code.hx, code.hz)
+    logical = None if followup else logical_x_basis(code.hx, code.hz)
+    arms = FOLLOWUP_ARMS if followup else ARMS
     manifest = {
         "python": platform.python_version(),
         "versions": {name: version(name) for name in ("numpy", "scipy", "ldpc")},
@@ -96,13 +99,16 @@ def generate(out, workers, smoke=False):
         "workers": workers,
         "batch": BATCH,
         "smoke": smoke,
+        "followup": followup,
         "source_sha256": {
             p.name: hashlib.sha256(p.read_bytes()).hexdigest()
             for p in sorted(Path(__file__).parent.glob("*.py"))
         },
         "control": degeneracy.run(),
     }
-    splits = {"dev": (16, 29370), "test": (16, 29371)} if smoke else SPLITS
+    splits = FOLLOWUP if followup else SPLITS
+    if smoke:
+        splits = {"dev": (16, 29370), "test": (16, 29371)}
     with ProcessPoolExecutor(
         max_workers=workers, mp_context=multiprocessing.get_context("spawn")
     ) as pool:
@@ -117,7 +123,7 @@ def generate(out, workers, smoke=False):
             }
             print(split, manifest[split], flush=True)
             futures = [
-                pool.submit(block, code.hx, logical, syndromes[i : i + BATCH], [seed, i, 872])
+                pool.submit(block, code.hx, logical, syndromes[i : i + BATCH], [seed, i, 872], arms)
                 for i in range(0, n, BATCH)
             ]
             rows = []
@@ -139,4 +145,5 @@ if __name__ == "__main__":
     cli.add_argument("out", type=Path)
     cli.add_argument("--workers", type=int, default=4)
     cli.add_argument("--smoke", action="store_true")
+    cli.add_argument("--followup", action="store_true")
     generate(**vars(cli.parse_args()))
