@@ -1,0 +1,294 @@
+{
+  "all": {
+    "early": {
+      "auc": 0.6256972079533947,
+      "failures_caught": 190,
+      "flagged": 1024,
+      "recall": 0.3941908713692946
+    },
+    "failures": 482,
+    "margin": {
+      "auc": 0.7854772358302314,
+      "failures_caught": 264,
+      "flagged": 1024,
+      "recall": 0.5477178423236515
+    },
+    "n": 4096,
+    "violations": {
+      "auc": 0.8333802157125242,
+      "failures_caught": 308,
+      "flagged": 1024,
+      "recall": 0.6390041493775933
+    }
+  },
+  "jitter_vs_continuation": {
+    "failures": 459,
+    "harmed": 40,
+    "p_two_sided": 0.0002685401188191605,
+    "rescued": 13
+  },
+  "jitter_vs_reverse": {
+    "failures": 459,
+    "harmed": 0,
+    "p_two_sided": 2.384185791015625e-07,
+    "rescued": 23
+  },
+  "learned_vs_nonconvergence": {
+    "failures": 432,
+    "harmed": 0,
+    "p_two_sided": 1.0,
+    "rescued": 0
+  },
+  "learned_vs_violations": {
+    "failures": 432,
+    "harmed": 0,
+    "p_two_sided": 1.52587890625e-05,
+    "rescued": 17
+  },
+  "members": {
+    "forward": {
+      "bp_miss_to_correct_bp": 0,
+      "bp_misses": 853,
+      "failures": 482,
+      "harmed": 0,
+      "invalid": 0,
+      "p_two_sided": 1.0,
+      "rescued": 0
+    },
+    "jitter": {
+      "bp_miss_to_correct_bp": 9,
+      "bp_misses": 856,
+      "failures": 477,
+      "harmed": 18,
+      "invalid": 0,
+      "p_two_sided": 0.5327092552361137,
+      "rescued": 23
+    },
+    "long": {
+      "bp_miss_to_correct_bp": 44,
+      "bp_misses": 809,
+      "failures": 505,
+      "harmed": 74,
+      "invalid": 0,
+      "p_two_sided": 0.04866218514586782,
+      "rescued": 51
+    },
+    "random": {
+      "bp_miss_to_correct_bp": 0,
+      "bp_misses": 853,
+      "failures": 482,
+      "harmed": 0,
+      "invalid": 0,
+      "p_two_sided": 1.0,
+      "rescued": 0
+    },
+    "repeat": {
+      "bp_miss_to_correct_bp": 0,
+      "bp_misses": 853,
+      "failures": 482,
+      "harmed": 0,
+      "invalid": 0,
+      "p_two_sided": 1.0,
+      "rescued": 0
+    },
+    "reverse": {
+      "bp_miss_to_correct_bp": 0,
+      "bp_misses": 853,
+      "failures": 482,
+      "harmed": 0,
+      "invalid": 0,
+      "p_two_sided": 1.0,
+      "rescued": 0
+    }
+  },
+  "model": {
+    "best_fixed": "long",
+    "beta": [
+      [
+        0.004635511460044221,
+        0.019154094086070834
+      ],
+      [
+        0.00011597881190599829,
+        -0.00039191170136640457
+      ],
+      [
+        -0.003801489268778946,
+        -0.019112203754079973
+      ],
+      [
+        0.00902283207023963,
+        0.031932094659506395
+      ]
+    ],
+    "center": [
+      11.62109375,
+      3.6268415697813907,
+      9.4013671875,
+      0.2138671875
+    ],
+    "mean_gain": [
+      0.0048828125,
+      0.0166015625
+    ],
+    "scale": [
+      16.655780492180813,
+      7.6740709003703085,
+      12.781518872704384,
+      0.4100341615168666
+    ]
+  },
+  "n": 4096,
+  "pairs": {
+    "jitter": {
+      "alternate_used": 92,
+      "different_logical_classes": 190,
+      "different_valid_corrections": 198,
+      "failures": 459,
+      "harmed": 0,
+      "oracle_rescues": 23,
+      "p_two_sided": 2.384185791015625e-07,
+      "rescued": 23
+    },
+    "long": {
+      "alternate_used": 213,
+      "different_logical_classes": 485,
+      "different_valid_corrections": 491,
+      "failures": 432,
+      "harmed": 1,
+      "oracle_rescues": 51,
+      "p_two_sided": 2.353672812205332e-14,
+      "rescued": 51
+    },
+    "random": {
+      "alternate_used": 3,
+      "different_logical_classes": 7,
+      "different_valid_corrections": 7,
+      "failures": 482,
+      "harmed": 0,
+      "oracle_rescues": 0,
+      "p_two_sided": 1.0,
+      "rescued": 0
+    },
+    "repeat": {
+      "alternate_used": 0,
+      "different_logical_classes": 0,
+      "different_valid_corrections": 0,
+      "failures": 482,
+      "harmed": 0,
+      "oracle_rescues": 0,
+      "p_two_sided": 1.0,
+      "rescued": 0
+    },
+    "reverse": {
+      "alternate_used": 2,
+      "different_logical_classes": 6,
+      "different_valid_corrections": 6,
+      "failures": 482,
+      "harmed": 0,
+      "oracle_rescues": 0,
+      "p_two_sided": 1.0,
+      "rescued": 0
+    }
+  },
+  "policy": {
+    "fixed": {
+      "extra_repairs": 205,
+      "failures": 468,
+      "harmed": 0,
+      "jitter": 0,
+      "long": 1024,
+      "p_two_sided": 0.0001220703125,
+      "rescued": 14
+    },
+    "jitter_on_miss": {
+      "extra_repairs": 844,
+      "failures": 459,
+      "harmed": 0,
+      "jitter": 853,
+      "long": 0,
+      "p_two_sided": 2.384185791015625e-07,
+      "rescued": 23
+    },
+    "learned": {
+      "extra_repairs": 809,
+      "failures": 432,
+      "harmed": 1,
+      "jitter": 0,
+      "long": 1024,
+      "p_two_sided": 2.353672812205332e-14,
+      "rescued": 51
+    },
+    "learned_gate_fixed_action": {
+      "extra_repairs": 809,
+      "failures": 432,
+      "harmed": 1,
+      "jitter": 0,
+      "long": 1024,
+      "p_two_sided": 2.353672812205332e-14,
+      "rescued": 51
+    },
+    "nonconvergence": {
+      "extra_repairs": 809,
+      "failures": 432,
+      "harmed": 1,
+      "jitter": 0,
+      "long": 1024,
+      "p_two_sided": 2.353672812205332e-14,
+      "rescued": 51
+    },
+    "random_route": {
+      "extra_repairs": 211,
+      "failures": 472,
+      "harmed": 0,
+      "jitter": 514,
+      "long": 510,
+      "p_two_sided": 0.001953125,
+      "rescued": 10
+    },
+    "violations": {
+      "extra_repairs": 490,
+      "failures": 449,
+      "harmed": 1,
+      "jitter": 0,
+      "long": 1024,
+      "p_two_sided": 2.0954757928848267e-09,
+      "rescued": 34
+    }
+  },
+  "reverse_vs_random": {
+    "failures": 482,
+    "harmed": 0,
+    "p_two_sided": 1.0,
+    "rescued": 0
+  },
+  "smoke": false,
+  "trajectory": {
+    "early_hard_disagreement": 0,
+    "early_median": 9.440427092070278e-08,
+    "late_distance_above_0.01": 11,
+    "late_median": 0.0
+  },
+  "unresolved": {
+    "early": {
+      "auc": 0.5116633497660826,
+      "failures_caught": 140,
+      "flagged": 599,
+      "recall": 0.29045643153526973
+    },
+    "failures": 482,
+    "margin": {
+      "auc": 0.6043896902925376,
+      "failures_caught": 153,
+      "flagged": 599,
+      "recall": 0.31742738589211617
+    },
+    "n": 2396,
+    "violations": {
+      "auc": 0.6857431808426229,
+      "failures_caught": 202,
+      "flagged": 599,
+      "recall": 0.4190871369294606
+    }
+  }
+}
