@@ -74,3 +74,42 @@ controls. Resolve score ties by the fixed independent random priority. Include
 a simple policy that adds jitter only when BP misses, reporting its actual
 pass count. Keep results separate from the first screen. Do not infer that
 any perturbation rescue on LP was caused by stabilizer degeneracy.
+
+## Reproduce from the repo root
+
+Use Python 3.14 with the locked environment. For a minimal standalone environment
+the study needs numpy==2.4.1, scipy==1.17.1, ldpc==2.4.1 and pytest==9.1.1.
+Set PYTHONPATH as below if the project is not installed. Choose an unused
+output parent for each run. Add --smoke to generate for 16 shots per split.
+
+```bash
+export PYTHONPATH=src OPENBLAS_NUM_THREADS=1
+python -m pytest -q tests/codes tests/decoders
+python -m experiments.bp_order.degeneracy
+run=artifacts/order-replay
+python -m experiments.bp_order.generate "$run/screen" --workers 4
+python -m experiments.bp_order.score "$run/screen" "$run/screen-score"
+python -m experiments.bp_order.generate "$run/followup" --followup --workers 4
+python -m experiments.bp_order.score "$run/followup" "$run/followup-score"
+python -m experiments.bp_order.checkpoint "$run/followup" --workers 4
+```
+
+[Results](../../docs/bp-order-results.md) and [compressed shot ledgers](../../evidence/bp-order)
+are committed. The screen and follow-up generators ran from 19f50bb and
+f1021dc respectively. Their manifests describe the files present at generation
+time, including the then-current scorer if present. Both profiles can be scored
+with the final scorer. Timing, worker count and source hashes can differ on
+replay. Compare scientific arrays and decompressed ledgers.
+
+Each NPZ contains physical errors, syndromes, corrections by arm and convergence
+flags. The manifest hashes uncompressed C-order bytes for every non-timing
+array. The scorer replays the physical stream and checks array digests and
+pairing. In shots.csv.gz, shot is zero-based in the evaluation split,
+status 0/1/2 means success/logical failure/invalid, bp means BP solved before
+repair, take means the alternate won selection, and distinct means a different
+valid logical class. Loss is true on failure. Action 0 skips extra work,
+1/2 mean reverse/random in the screen and jitter/continuation in the follow-up.
+The fitted ridge coefficients follow columns violations, minimum absolute LLR,
+number of absolute LLRs below one, and BP miss. The first three are step-12
+features. The fourth uses all 48 steps. No labels enter the worker or the
+policy at evaluation time.

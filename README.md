@@ -22,6 +22,11 @@
 An accuracy-first research harness for testing learned priors and causal noise
 forecasting with a fixed BP-LSD decoder on a cyclic qLDPC code.
 
+The independent [BP addition-order experiment](docs/bp-order-results.md)
+tests numerical divergence, stabilizer symmetry and candidate selection on
+fresh LP shots. A two-checkpoint rule improved the experimental flooding
+decoder at the cost of additional LSD repairs.
+
 Quantum information is fragile: unwanted interactions can change a physical
 qubit, while directly inspecting an unknown quantum state would destroy the
 information one is trying to protect. Quantum error correction addresses this by
