@@ -17,6 +17,7 @@ class Trace:
     first_valid: np.ndarray
     correction: np.ndarray
     posterior: np.ndarray
+    next_messages: np.ndarray | None = None
 
 
 def _checks(q, syndrome):
@@ -80,12 +81,14 @@ def _variables(messages, groups, prior):
     return posterior, q
 
 
-def decode(hx, syndromes, prior, order, steps=STEPS):
+def decode(hx, syndromes, prior, order, steps=STEPS, *, start=None, keep_state=False):
     """Keep the first syndrome-valid decision, but run the full iteration budget."""
     if steps < PROBE or prior.shape != (len(syndromes), hx.shape[1]):
         raise ValueError("bad step count or prior shape")
     groups = layout(hx, order)
-    q = prior.T[hx.indices]
+    q = prior.T[hx.indices] if start is None else start
+    if q.shape != (hx.nnz, len(syndromes)) or q.dtype != prior.dtype:
+        raise ValueError("invalid continuation state")
     correction = np.zeros_like(prior, dtype=np.uint8)
     first = np.zeros(len(syndromes), dtype=np.int32)
     for t in range(1, steps + 1):
@@ -100,7 +103,7 @@ def decode(hx, syndromes, prior, order, steps=STEPS):
         first[new] = t
     if not np.isfinite(posterior).all():
         raise ArithmeticError("nonfinite BP")
-    return Trace(probe, violations, first, correction, posterior.T)
+    return Trace(probe, violations, first, correction, posterior.T, q if keep_state else None)
 
 
 def repair(hx, syndromes, trace):

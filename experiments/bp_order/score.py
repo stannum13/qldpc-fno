@@ -12,10 +12,11 @@ from qldpc_fno.codes.gf2 import logical_x_basis
 from qldpc_fno.codes.lifted_product import build_self_lifted_product
 from qldpc_fno.codes.seeds import PAPER_LP_3_7_16
 
-from .generate import ARMS, SPLITS, sample, sha
+from .generate import ARMS, FOLLOWUP, FOLLOWUP_ARMS, SPLITS, sample, sha
 from .kernel import PROBE
 
-ACTIONS = ("reverse", "random")
+ORDER = ("reverse", "random")
+ALTERNATIVES = ("jitter", "long")
 
 
 def paired(base, other):
@@ -31,7 +32,7 @@ def paired(base, other):
 
 
 def prefer(valid, weight, other_valid, other_weight):
-    return other_valid & (~valid | (other_weight < weight))
+    return other_valid & (np.logical_not(valid) | (other_weight < weight))
 
 
 def load(path, split, manifest, hx):
@@ -41,7 +42,8 @@ def load(path, split, manifest, hx):
     for k, digest in info["array_sha256"].items():
         if sha(data[k]) != digest:
             raise ValueError(f"array changed: {split}/{k}")
-    if not manifest["smoke"] and (info["n"], info["seed"]) != SPLITS[split]:
+    splits = FOLLOWUP if manifest.get("followup") else SPLITS
+    if not manifest["smoke"] and (info["n"], info["seed"]) != splits[split]:
         raise ValueError("unexpected split")
     errors = sample(info["n"], info["seed"], hx.shape[1])
     if not np.array_equal(data["errors"], errors) or not np.array_equal(
@@ -51,10 +53,10 @@ def load(path, split, manifest, hx):
     return data
 
 
-def evaluate(data, hx, logical):
+def evaluate(data, hx, logical, arms):
     errors = data["errors"]
     valid, weight, failure, signature = {}, {}, {}, {}
-    for arm in ARMS:
+    for arm in arms:
         c = data[arm]
         if c.shape != errors.shape or c.dtype != np.uint8 or c.max() > 1:
             raise ValueError(f"bad correction: {arm}")
@@ -72,7 +74,7 @@ def evaluate(data, hx, logical):
     base = failure["forward"]
     members, pairs = {}, {}
     ledger = {"shot": np.arange(len(base))}
-    for a in ARMS:
+    for a in arms:
         bp = data[a + "_bp"]
         members[a] = {
             **paired(base, failure[a]),
@@ -82,7 +84,7 @@ def evaluate(data, hx, logical):
         }
         ledger[a + "_status"] = np.where(valid[a], failure[a].astype(int), 2)
         ledger[a + "_bp"] = bp.astype(int)
-        if a not in (*ACTIONS, "repeat", "jitter"):
+        if a not in (*ORDER, "repeat", "jitter") and not (a == "long" and arms == FOLLOWUP_ARMS):
             continue
         take = prefer(valid["forward"], weight["forward"], valid[a], weight[a])
         loss = np.where(take, failure[a], base)
@@ -124,7 +126,7 @@ def features(data):
     return np.column_stack((data["violations"], data["margin"], data["weak"], ~data["forward_bp"]))
 
 
-def routes(dev_x, dev_gains, x):
+def routes(dev_x, dev_gains, x, actions):
     """Return action IDs for every shot. Zero means no extra pass."""
     center = dev_x.mean(axis=0)
     scale = np.maximum(dev_x.std(axis=0), 1e-8)
@@ -146,28 +148,36 @@ def routes(dev_x, dev_gains, x):
         ids = top_quarter(score)
         policy[name] = np.zeros(len(x), dtype=int)
         policy[name][ids] = action[ids]
+    if actions == ALTERNATIVES:
+        misses = x[:, 3].astype(bool)
+        policy["nonconvergence"] = np.zeros(len(x), dtype=int)
+        policy["nonconvergence"][top_quarter(misses)] = best
+        policy["jitter_on_miss"] = misses.astype(int)
     model = {
         "center": center.tolist(),
         "scale": scale.tolist(),
         "beta": beta.tolist(),
         "mean_gain": mean.tolist(),
-        "best_fixed": ACTIONS[best - 1],
+        "best_fixed": actions[best - 1],
     }
     return policy, model
 
 
 def analyze(root, out):
     manifest = json.loads((root / "manifest.json").read_text())
+    followup = manifest.get("followup", False)
+    arms = FOLLOWUP_ARMS if followup else ARMS
+    actions = ALTERNATIVES if followup else ORDER
     code = build_self_lifted_product(PAPER_LP_3_7_16)
     logical = logical_x_basis(code.hx, code.hz)
     dev = load(root, "dev", manifest, code.hx)
-    _, _, train = evaluate(dev, code.hx, logical)
+    _, _, train = evaluate(dev, code.hx, logical, arms)
     gains = np.column_stack(
-        [(train["forward_status"] != 0).astype(int) - train[a + "_pair_loss"] for a in ACTIONS]
+        [(train["forward_status"] != 0).astype(int) - train[a + "_pair_loss"] for a in actions]
     )
     test = load(root, "test", manifest, code.hx)
-    policy, model = routes(features(dev), gains, features(test))
-    members, pairs, ledger = evaluate(test, code.hx, logical)
+    policy, model = routes(features(dev), gains, features(test), actions)
+    members, pairs, ledger = evaluate(test, code.hx, logical, arms)
     base = ledger["forward_status"] != 0
     ledger.update(
         {
@@ -194,7 +204,7 @@ def analyze(root, out):
         "early_hard_disagreement": int((test["crossings"] > 0).sum()),
         "late_distance_above_0.01": int((test["late"] > 0.01).sum()),
     }
-    losses = np.stack([base] + [ledger[a + "_pair_loss"] for a in ACTIONS])
+    losses = np.stack([base] + [ledger[a + "_pair_loss"] for a in actions])
     budgets = {}
     for name, ids in policy.items():
         chosen = losses[ids, np.arange(len(base))]
@@ -202,16 +212,26 @@ def analyze(root, out):
         ledger[name + "_loss"] = chosen
         budgets[name] = {
             **paired(base, chosen),
-            "reverse": int((ids == 1).sum()),
-            "random": int((ids == 2).sum()),
+            actions[0]: int((ids == 1).sum()),
+            actions[1]: int((ids == 2).sum()),
             "extra_repairs": sum(
-                int(((ids == i) & ~test[a + "_bp"]).sum()) for i, a in enumerate(ACTIONS, 1)
+                int(((ids == i) & ~test[a + "_bp"]).sum()) for i, a in enumerate(actions, 1)
             ),
         }
     report["policy"] = budgets
     report["learned_vs_violations"] = paired(ledger["violations_loss"], ledger["learned_loss"])
     report["reverse_vs_random"] = paired(ledger["random_pair_loss"], ledger["reverse_pair_loss"])
-    timings = {a: float(test[a + "_seconds"].sum()) for a in ARMS}
+    if followup:
+        report["jitter_vs_reverse"] = paired(
+            ledger["reverse_pair_loss"], ledger["jitter_pair_loss"]
+        )
+        report["jitter_vs_continuation"] = paired(
+            ledger["long_pair_loss"], ledger["jitter_pair_loss"]
+        )
+        report["learned_vs_nonconvergence"] = paired(
+            ledger["nonconvergence_loss"], ledger["learned_loss"]
+        )
+    timings = {a: float(test[a + "_seconds"].sum()) for a in arms}
     out.mkdir(parents=True, exist_ok=False)
     with (out / "shots.csv").open("w", newline="") as f:
         writer = csv.writer(f, lineterminator="\n")
